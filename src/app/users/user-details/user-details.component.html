@@ -1,0 +1,15 @@
+<div class="user-details" *ngIf="!loading && user; else loadingOrError">
+  <img *ngIf="user.image" [src]="user.image" class="avatar-large" />
+
+  <h2>{{ user.firstName }} {{ user.lastName }}</h2>
+  <p><strong>Email:</strong> {{ user.email }}</p>
+  <p><strong>Phone:</strong> {{ user.phone }}</p>
+  <p><strong>Age:</strong> {{ user["age"] }}</p>
+
+  <button routerLink="/" class="back-btn">← Back to list</button>
+</div>
+
+<ng-template #loadingOrError>
+  <p *ngIf="loading">Loading user details…</p>
+  <p *ngIf="error">{{ error }}</p>
+</ng-template>

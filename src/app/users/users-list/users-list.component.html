@@ -1,0 +1,59 @@
+<div class="users-wrapper">
+  <div class="users-card">
+    <div class="users-header">
+      <h2>Users</h2>
+
+      <div class="meta">
+        <span *ngIf="!loading">{{ filteredUsers.length }} result(s)</span>
+        <span *ngIf="loading">Loading…</span>
+      </div>
+    </div>
+
+    <div *ngIf="error" class="error">{{ error }}</div>
+
+    <ul
+      class="users-list"
+      *ngIf="!loading && paginatedUsers.length; else empty"
+    >
+      <li
+        *ngFor="let u of paginatedUsers; trackBy: trackById"
+        class="user-item"
+        [routerLink]="['/users', u.id]"
+      >
+        <img
+          *ngIf="u.image"
+          [src]="u.image"
+          [alt]="u.firstName"
+          class="avatar"
+        />
+        <div class="user-info">
+          <div class="id">ID: {{ u.id }}</div>
+          <div class="firstName">{{ u.firstName }}</div>
+          <div class="lastName">{{ u.lastName }}</div>
+        </div>
+      </li>
+    </ul>
+
+    <ng-template #empty>
+      <div class="empty" *ngIf="!loading">No users found.</div>
+    </ng-template>
+
+    <nav
+      class="pagination"
+      aria-label="Users pagination"
+      *ngIf="totalPages > 1"
+    >
+      <button (click)="prev()" [disabled]="page === 1">Prev</button>
+      <ng-container *ngFor="let p of [].constructor(totalPages); let i = index">
+        <button
+          class="page"
+          [class.active]="i + 1 === page"
+          (click)="goTo(i + 1)"
+        >
+          {{ i + 1 }}
+        </button>
+      </ng-container>
+      <button (click)="next()" [disabled]="page === totalPages">Next</button>
+    </nav>
+  </div>
+</div>

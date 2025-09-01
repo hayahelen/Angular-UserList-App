@@ -1,0 +1,17 @@
+<header class="site-header">
+  <div class="container">
+    <div class="header-left">
+      <h1 class="title">User Directory</h1>
+      <p class="subtitle">Paginated users fetched from dummyjson.com</p>
+    </div>
+
+    <div class="header-right">
+      <input
+        type="text"
+        placeholder="Search by ID or Name..."
+        [(ngModel)]="searchInput"
+        (ngModelChange)="onSearchChange($event)"
+      />
+    </div>
+  </div>
+</header>
